@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T12:00:00Z",
+  "title": "Design System: PC Elétrica",
+  "extensions": {
+    "colorMeta": {
+      "slate": { "role": "primary", "displayName": "Slate", "canonical": "#3b444b", "tonalRamp": ["#14181b", "#262d32", "#3b444b", "#545e66", "#717c85", "#929ca4", "#b6bec4", "#dde1e4"] },
+      "lamp-light": { "role": "secondary", "displayName": "Lamp Light", "canonical": "#ece6d6", "tonalRamp": ["#2d2a22", "#4d483b", "#6f6957", "#928b77", "#b5ae99", "#d4ceba", "#ece6d6", "#f8f6f0"] },
+      "near-black": { "role": "neutral", "displayName": "Near-Black", "canonical": "#0e1111", "tonalRamp": ["#0e1111", "#1c2121", "#2e3434", "#444b4b", "#5f6767", "#808888", "#a8afaf", "#d4d9d9"] },
+      "charcoal": { "role": "neutral", "displayName": "Charcoal", "canonical": "#232b2b", "tonalRamp": ["#0f1313", "#232b2b", "#364040", "#4d5858", "#687474", "#879393", "#adb7b7", "#d7dddd"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#353839", "tonalRamp": ["#151617", "#252728", "#353839", "#4d5152", "#6a6e70", "#8c9092", "#b3b6b7", "#dcdede"] },
+      "graphite-light": { "role": "neutral", "displayName": "Graphite Light", "canonical": "#414a4c", "tonalRamp": ["#171b1c", "#2b3133", "#414a4c", "#5a6466", "#768183", "#97a1a2", "#bac2c3", "#e0e4e5"] },
+      "text-primary": { "role": "neutral", "displayName": "Text Primary", "canonical": "#f5f7f7", "tonalRamp": ["#2b2f2f", "#4a5050", "#6c7373", "#909797", "#b4baba", "#d6dbdb", "#f5f7f7", "#fcfdfd"] },
+      "text-secondary": { "role": "neutral", "displayName": "Text Secondary", "canonical": "#c4cccd", "tonalRamp": ["#222627", "#3c4344", "#59626a", "#788385", "#9ea8a9", "#c4cccd", "#dce1e2", "#f1f4f4"] },
+      "text-muted": { "role": "neutral", "displayName": "Text Muted", "canonical": "#aab4b5", "tonalRamp": ["#1f2324", "#373e3f", "#525b5c", "#707a7b", "#8f999a", "#aab4b5", "#cbd2d3", "#ebeeee"] },
+      "border-interactive": { "role": "neutral", "displayName": "Interactive Border", "canonical": "#899596", "tonalRamp": ["#1b1f20", "#313839", "#4a5455", "#677273", "#899596", "#a9b3b4", "#c9d0d1", "#e8ecec"] }
+    },
+    "gradients": [
+      { "name": "gradient-hero", "value": "linear-gradient(135deg, #0e1111 0%, #232b2b 100%)", "purpose": "Hero ground only: near-black easing into charcoal." },
+      { "name": "gradient-surface", "value": "linear-gradient(145deg, #353839 0%, #232b2b 100%)", "purpose": "The hero cover's surface behind the bulb." }
+    ],
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline, word-by-word mask reveal. 40px on phones, 34px in the hero." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads. 30px on phones." },
+      "title": { "displayName": "Title", "purpose": "Service and step names. 20px on phones." },
+      "woodtype": { "displayName": "Woodtype", "purpose": "Brand name only: cover title, nav wordmark (28px), closing word (clamp 64-204px)." },
+      "lead": { "displayName": "Lead", "purpose": "Hero and section leads, max 42ch. 17px on phones." },
+      "body": { "displayName": "Body", "purpose": "Running text; FAQ answers cap at 62ch." },
+      "label": { "displayName": "Label", "purpose": "Cover masthead and footer column labels, sentence case." }
+    },
+    "shadows": [
+      { "name": "stamp-cut-rule", "value": "0 0 0 3px var(--p-bg), 0 0 0 4px var(--border-subtle)", "purpose": "Second cut rule around the primary stamp; the inner ring always matches the ground (charcoal and graphite grounds swap it), and on the graphite band the outer ring is var(--border-interactive)." }
+    ],
+    "motion": [
+      { "name": "enter-min-duration", "value": "0.6s", "purpose": "Floor for every GSAP enter and exit; staggers and pauses may be shorter." },
+      { "name": "ease-enter", "value": "expo.out", "purpose": "Headline word reveals, fades, bulb light swells." },
+      { "name": "ease-press", "value": "power3.out", "purpose": "Press-block landings: cover, plates, photos." },
+      { "name": "ease-scrub", "value": "power3.inOut", "purpose": "Scroll-scrubbed drift, wire and coastline drawing, idle bulb turn." },
+      { "name": "ease-micro", "value": "cubic-bezier(.16,1,.3,1) 200ms", "purpose": "CSS hover/active microstates only (button lift, arrow nudge, link underline, FAQ plus)." },
+      { "name": "smooth-scroll", "value": "Lenis, duration 1.4", "purpose": "Single Lenis instance driving GSAP ScrollTrigger; off under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "max-width: 639px" },
+      { "name": "tablet", "value": "max-width: 1023px" },
+      { "name": "desktop-narrow", "value": "max-width: 1279px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (stamp)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The WhatsApp stamp: slate block, light text, interactive border and a second cut rule.",
+      "html": "<div style=\"background:#0e1111;padding:24px\"><a class=\"ds-btn ds-btn-primary\" href=\"#\">Chamar no WhatsApp <span class=\"ds-arrow\" aria-hidden=\"true\">&rarr;</span></a></div>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 24px; border:2px solid #899596; border-radius:0; font:500 16px/1 'Rethink Sans', system-ui, sans-serif; text-decoration:none; transition: transform 200ms cubic-bezier(.16,1,.3,1), background-color 200ms, color 200ms; } .ds-btn-primary { background:#3b444b; color:#f5f7f7; box-shadow:0 0 0 3px #0e1111, 0 0 0 4px #414a4c; } .ds-arrow { transition: transform 200ms cubic-bezier(.16,1,.3,1); } .ds-btn:hover { transform: translateY(-2px); background:#414a4c; } .ds-btn:hover .ds-arrow { transform: translateX(4px); } .ds-btn:active { transform: translateY(1px) scale(.98); } .ds-btn:focus-visible { outline:3px solid #c4cccd; outline-offset:3px; }"
+    },
+    {
+      "name": "Primary Button on graphite band",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The same stamp on the area band: inner ring takes graphite, outer ring the interactive tone.",
+      "html": "<div style=\"background:#353839;padding:24px\"><a class=\"ds-btn-band\" href=\"#\">Chamar no WhatsApp <span aria-hidden=\"true\">&rarr;</span></a></div>",
+      "css": ".ds-btn-band { display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 24px; border:2px solid #899596; border-radius:0; background:#3b444b; color:#f5f7f7; box-shadow:0 0 0 3px #353839, 0 0 0 4px #899596; font:500 16px/1 'Rethink Sans', system-ui, sans-serif; text-decoration:none; transition: transform 200ms cubic-bezier(.16,1,.3,1), background-color 200ms; } .ds-btn-band:hover { transform: translateY(-2px); background:#414a4c; } .ds-btn-band:focus-visible { outline:3px solid #c4cccd; outline-offset:3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Interactive-ruled outline that fills with graphite light on hover.",
+      "html": "<div style=\"background:#0e1111;padding:24px\"><a class=\"ds-btn-sec\" href=\"#\">Ver os serviços</a></div>",
+      "css": ".ds-btn-sec { display:inline-flex; align-items:center; height:52px; padding:0 24px; border:2px solid #899596; border-radius:0; background:transparent; color:#f5f7f7; font:500 16px/1 'Rethink Sans', system-ui, sans-serif; text-decoration:none; transition: transform 200ms cubic-bezier(.16,1,.3,1), background-color 200ms, color 200ms; } .ds-btn-sec:hover { background:#414a4c; transform: translateY(-2px); } .ds-btn-sec:focus-visible { outline:3px solid #c4cccd; outline-offset:3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Fixed near-black bar: woodblock wordmark, centred links with drawn underline, stamp on the right.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\">PC Elétrica</a><nav class=\"ds-links\"><a href=\"#\">Serviços</a><a href=\"#\">Como funciona</a><a href=\"#\">Área</a></nav><a class=\"ds-nav-btn\" href=\"#\">Chamar no WhatsApp</a></header>",
+      "css": ".ds-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px; height:72px; padding:0 24px; background:#0e1111; color:#f5f7f7; border-bottom:1px solid #414a4c; font:400 16px/26px 'Rethink Sans', system-ui, sans-serif; } .ds-mark { font:700 28px/1 'Zilla Slab Highlight', 'Zilla Slab', Georgia, serif; color:inherit; text-decoration:none; } .ds-links { display:flex; gap:28px; } .ds-links a { color:inherit; text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100% / 0 2px no-repeat; transition: background-size 220ms cubic-bezier(.16,1,.3,1); } .ds-links a:hover, .ds-links a:focus-visible { background-size:100% 2px; } .ds-nav-btn { justify-self:end; display:inline-flex; align-items:center; height:44px; padding:0 18px; background:#3b444b; color:#f5f7f7; border:2px solid #899596; box-shadow:0 0 0 3px #0e1111, 0 0 0 4px #414a4c; font-weight:500; text-decoration:none; }"
+    },
+    {
+      "name": "Service Row with Woodcut Plate",
+      "kind": "custom",
+      "refersTo": "service-row",
+      "description": "Numbered press piece: 2px graphite-light top rule, a white-line woodcut plate, title and one line.",
+      "html": "<div style=\"background:#232b2b;padding:24px\"><div class=\"ds-piece\"><svg viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" aria-hidden=\"true\"><defs><pattern id=\"ds-h\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"currentColor\" stroke-width=\"2.2\"/></pattern></defs><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"square\"><rect x=\"12\" y=\"8\" width=\"40\" height=\"48\"/><rect x=\"12\" y=\"8\" width=\"40\" height=\"10\" fill=\"url(#ds-h)\"/><path d=\"M18 46h28\"/></g></svg><div><h3>Quadro de disjuntores</h3><p>Troca, organização e dimensionamento.</p></div></div></div>",
+      "css": ".ds-piece { display:grid; grid-template-columns:48px 1fr; gap:18px; align-items:center; padding:10px 0; border-top:2px solid #414a4c; color:#f5f7f7; } .ds-piece svg { color:#c4cccd; } .ds-piece h3 { margin:0; font:400 20px/26px 'Zilla Slab', Georgia, serif; } .ds-piece p { margin:0; font:400 15px/22px 'Rethink Sans', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Step Number",
+      "kind": "custom",
+      "refersTo": "step-number",
+      "description": "Slate square with an interactive outline and a light slab numeral, joined to the next step by a wire.",
+      "html": "<div style=\"background:#0e1111;padding:24px\"><div class=\"ds-step\"><span class=\"ds-step-n\">1</span><div><h3>Você chama no WhatsApp</h3><p>Conta o problema, manda uma foto se puder.</p></div></div></div>",
+      "css": ".ds-step { display:grid; grid-template-columns:56px 1fr; gap:24px; align-items:start; color:#f5f7f7; } .ds-step-n { width:56px; height:56px; box-sizing:border-box; display:grid; place-items:center; background:#3b444b; color:#f5f7f7; border:1px solid #899596; font:400 28px/1 'Zilla Slab', Georgia, serif; } .ds-step h3 { margin:0 0 6px; font:400 24px/1.2 'Zilla Slab', Georgia, serif; } .ds-step p { margin:0; font:400 16px/26px 'Rethink Sans', system-ui, sans-serif; }"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq-row",
+      "description": "Ruled disclosure with a slab question and a plus that turns 45 degrees when open.",
+      "html": "<div style=\"background:#232b2b;padding:24px\"><details class=\"ds-faq\" open><summary>Vocês atendem emergência? <span class=\"ds-plus\" aria-hidden=\"true\">+</span></summary><p>Sim, em horário comercial.</p></details></div>",
+      "css": ".ds-faq { border-top:2px solid #414a4c; border-bottom:2px solid #414a4c; color:#f5f7f7; } .ds-faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:24px; padding:18px 0; font:400 22px/30px 'Zilla Slab', Georgia, serif; } .ds-faq summary::-webkit-details-marker { display:none; } .ds-plus { transition: transform 200ms cubic-bezier(.16,1,.3,1); } .ds-faq[open] .ds-plus { transform: rotate(45deg); } .ds-faq p { margin:0; padding:0 0 20px; max-width:62ch; font:400 16px/26px 'Rethink Sans', system-ui, sans-serif; } .ds-faq summary:focus-visible { outline:3px solid #c4cccd; outline-offset:3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Folheto Aceso",
+    "overview": "The page is a cordel pamphlet from Pernambuco recut as a white-line woodcut: light cut lines on dark graphite stock, with one engraved light bulb that really switches on. Everything is a press artifact: printed rules, stamps, numbered plates, woodcut hatching. Hierarchy comes from scale and rule weight, never from colour; the only warm light anywhere is the lamp.\n\nDensity is a leaflet's: one section per screen, generous dark margins, big slab headlines, short reading columns. Sections alternate between a near-black main ground, a charcoal reading ground, and one lighter graphite band where the map of the served towns lights up; the hero opens on a subtle near-black-to-charcoal gradient. Illustrations are SVG woodcuts (stroke carries the form, a 45° hatch carries the tone); the 3D bulb is rendered through a screen-space hatching shader so it reads as the same engraving.\n\nMotion is GSAP with Lenis smooth scroll. Things land like a block in the press: they descend slightly and settle flat. Every enter and exit lasts at least 0.6s on power3 or expo eases. Photographs stay in natural colour; on scroll they develop from a pale grey proof into full colour.",
+    "keyCharacteristics": [
+      "A predominantly dark graphite and blue-grey palette with light cool-grey neutrals; the warm-white lamp light is the single accent and means \"light\".",
+      "Sharp corners everywhere; borders are printed rules from 1px to 3px.",
+      "White-line woodcut illustration: light stroke plus hatch pattern on graphite stock.",
+      "Slab serif display (Zilla Slab) over a plain grotesque body (Rethink Sans); woodblock wordmark in Zilla Slab Highlight.",
+      "Flat surfaces, no shadows; depth only from rules, ground changes and the press-landing motion."
+    ],
+    "rules": [
+      { "name": "The One Light Rule", "body": "Lamp light appears only where something is lit: the bulb's glass and the towns on the map. If it is not light, it is a grey ink.", "section": "colors" },
+      { "name": "The Three Grounds Rule", "body": "A section sits on exactly one of near-black, charcoal or the graphite band; muted text switches with the ground (text-muted on the two dark grounds, text-secondary on graphite) and every inner stamp ring takes the ground it sits on.", "section": "colors" },
+      { "name": "The Rule Tones Rule", "body": "Separators that only divide are graphite light; anything a hand can press, plus the frames that carry the bulb and the wire that threads the page, is ruled in the interactive border tone.", "section": "colors" },
+      { "name": "The Scale-Not-Weight Rule", "body": "Display sizes stay at weight 400; emphasis comes from size and from the underline bar, never from bold.", "section": "typography" },
+      { "name": "The Woodblock Is the Name Rule", "body": "Zilla Slab Highlight is reserved for the brand name and the closing word. It is never used for headlines or UI.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Nothing floats. If an element needs separation, give it a rule or a ground change.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every enter and exit at 0.6s or longer on power3 or expo eases, with Lenis smooth scroll driving GSAP ScrollTrigger.",
+      "Do land entrances like a press block: a short drop (about 28px) with a slight scale-down to flat.",
+      "Do show the still lit-bulb print, with all content visible, under prefers-reduced-motion.",
+      "Do match the stamp's inner ring to the ground the button sits on.",
+      "Do keep photographs in natural colour; the scroll develop from grey proof to colour is the only treatment.",
+      "Do draw new illustrations as white-line woodcut plates: square-capped light strokes, a 45° hatch for tone.",
+      "Do rule interactive controls in the interactive border tone (#899596 clears 4.7:1 on charcoal) and keep graphite light for dividers only."
+    ],
+    "donts": [
+      "Don't use lamp light for anything that is not light.",
+      "Don't introduce a saturated accent; the palette is graphite, blue-grey and cool light greys.",
+      "Don't round a corner or add a drop shadow.",
+      "Don't set display type bold; use scale and the underline bar.",
+      "Don't use Zilla Slab Highlight for anything but the brand name and the closing word.",
+      "Don't apply duotone or tint treatments to service photographs.",
+      "Don't use linear, sine, back, elastic or power1/power2 eases, including in scrubbed and looping motion."
+    ]
+  }
+}
