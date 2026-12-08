@@ -132,9 +132,9 @@ main > section, footer.closing {
 @media (min-width: 640px) and (max-width: 1023px) {
   main > section:not(.hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 }
-.ground-paper { background: var(--p-bg); color: var(--p-ink); }
-.ground-news { background: var(--p-surface); color: var(--p-ink); }
-.ground-inverse { background: var(--p-inv-bg); color: var(--p-inv-ink); --p-muted: var(--p-inv-muted); }
+.ground-paper { background: color-mix(in srgb, var(--p-bg) 70%, transparent); color: var(--p-ink); }
+.ground-news { background: color-mix(in srgb, var(--p-surface) 78%, transparent); color: var(--p-ink); }
+.ground-inverse { background: color-mix(in srgb, var(--p-inv-bg) 84%, transparent); color: var(--p-inv-ink); --p-muted: var(--p-inv-muted); }
 
 /* ---------- type ---------- */
 h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); margin: 0; text-wrap: balance; }
@@ -189,10 +189,9 @@ p { margin: 0; }
 .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(.16,1,.3,1); }
 .frame:hover img { transform: scale(1.03); }
 
-/* Fio: the ink wire that threads the sections (decorative, drawn on scroll). */
-.fio { color: var(--border-interactive); position: absolute; top: 0; bottom: 0; left: -48px; width: 24px; pointer-events: none; z-index: 0; }
-.fio path { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
-@media (max-width: 1023px) { .fio { display: none; } }
+/* The live power grid (behind the sections) and the conductor whose spark follows the scroll (above them). */
+.grid-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+.grid-wire { position: fixed; top: 0; width: 24px; height: 100vh; z-index: 40; pointer-events: none; }
 
 /* FAQ */
 .faq details { border-top: 2px solid var(--border-subtle); }
@@ -213,7 +212,7 @@ p { margin: 0; }
 
 /* ---------- hero (split: text span-5, the cover span-6 start-7) ---------- */
 .mask { display: inline-block; overflow: hidden; padding-top: 0.2em; margin-top: -0.2em; vertical-align: top; }
-.hero { background: var(--gradient-hero); padding-top: calc(var(--nav) + 48px); padding-bottom: calc(64px + var(--bar)); }
+.hero { background: linear-gradient(135deg, rgb(14 17 17 / 0.66) 0%, rgb(35 43 43 / 0.78) 100%); padding-top: calc(var(--nav) + 48px); padding-bottom: calc(64px + var(--bar)); }
 .hero__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; height: 100%; }
 .hero-text { height: 100%; }
 .hero__copy { grid-column: 1 / span 5; display: flex; flex-direction: column; }

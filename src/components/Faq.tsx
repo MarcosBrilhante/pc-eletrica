@@ -1,4 +1,3 @@
-import Fio from "@/components/Fio";
 
 const QA = [
   { q: "Vocês atendem emergência?", a: "Sim, em horário comercial. Fora desse horário não temos plantão, então chame assim que o expediente abrir." },
@@ -13,7 +12,6 @@ export default function Faq() {
   return (
     <section id="perguntas" className="section ground-news" style={{ ["--h" as string]: 1 }}>
       <div className="wrap faq__grid">
-        <Fio />
         <div className="sec-head faq__head">
           <h2>Perguntas frequentes</h2>
           <p className="muted">O que mais perguntam antes de chamar a PC Elétrica.</p>

@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import Fio from "@/components/Fio";
 
 // Order is the content here, so the steps keep their numbers.
 const STEPS = [
@@ -33,7 +32,6 @@ export default function Steps() {
   return (
     <section ref={root} id="como-funciona" className="section ground-paper" style={{ ["--h" as string]: 1 }}>
       <div className="wrap steps-row">
-        <Fio />
         <div className="steps__col">
           <h2>Como funciona o atendimento</h2>
           <div className="steps__track">

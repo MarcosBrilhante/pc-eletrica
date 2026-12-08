@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import Fio from "@/components/Fio";
 
 // Stand-in photographs (Wikimedia Commons, see credits): replace with the client's own jobs.
 const PHOTOS = [
@@ -39,7 +38,6 @@ export default function Work() {
   return (
     <section ref={root} id="trabalhos" className="section ground-paper" style={{ ["--h" as string]: 1 }}>
       <div className="wrap">
-        <Fio />
         <div className="sec-head">
           <h2>O tipo de serviço que fazemos todo dia</h2>
           <p>Quadro de disjuntores, chuveiro elétrico, fiação e consertos em casas, apartamentos e lojas da Grande Recife.</p>

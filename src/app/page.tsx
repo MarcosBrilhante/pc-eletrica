@@ -7,6 +7,7 @@
   moments picture-develops (#trabalhos) e word-highlight (#avisos)
 */
 import Nav from "@/components/Nav";
+import PowerGrid from "@/components/PowerGrid";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
@@ -20,6 +21,7 @@ import ActionBar from "@/components/ActionBar";
 export default function Home() {
   return (
     <>
+      <PowerGrid />
       <Nav />
       <main>
         <Hero />

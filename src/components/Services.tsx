@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { WoodcutPlate, plates } from "@/components/Woodcut";
-import Fio from "@/components/Fio";
 
 const SERVICES: { id: string; plate: keyof typeof plates; title: string; text: string; z: number }[] = [
   { id: "s1", plate: "casa", title: "Instalação e reforma elétrica", text: "Fiação nova e troca de fio antigo na reforma.", z: 260 },
@@ -44,7 +43,6 @@ export default function Services() {
   return (
     <section ref={root} id="servicos" className="section ground-news services" style={{ ["--h" as string]: 1 }}>
       <div className="wrap services__stage">
-        <Fio />
         <div data-camera className="services__camera">
           <div className="services__list">
             <h2>Serviços elétricos para casa, prédio e comércio</h2>

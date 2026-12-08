@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import Fio from "@/components/Fio";
 
 // Moment "word-highlight": one statement rests at half ink and inks itself word by word as it crosses the screen;
 // an ink rule draws under the strong word. It runs back on the way up.
@@ -32,7 +31,6 @@ export default function Verse() {
   return (
     <section ref={root} id="avisos" className="section statement ground-news" aria-label="Sinais de problema na instalação" style={{ ["--h" as string]: 1 }}>
       <div className="wrap">
-        <Fio />
         <p className="mo-wh__text verse__text" data-verse>
           {TEXT.split(" ").map((w, i) => {
             const bare = w.replace(/[.,]/g, "");
