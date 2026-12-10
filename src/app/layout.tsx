@@ -13,11 +13,12 @@ const description =
   "Eletricista para casas, condomínios e lojas na Região Metropolitana do Recife há mais de 10 anos. Instalação, quadro de disjuntores, iluminação e manutenção, com garantia.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://marcosbrilhante.github.io/pc-eletrica/"),
   title,
   description,
-  openGraph: { title, description, type: "website", locale: "pt_BR", images: ["/share.jpg"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/share.jpg"] },
-  icons: { icon: "/icon.svg" },
+  openGraph: { title, description, type: "website", locale: "pt_BR", images: ["share.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["share.jpg"] },
+  icons: { icon: "icon.svg" },
   other: { "page-type": "service", "site-kind": "other" },
 };
 

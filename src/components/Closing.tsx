@@ -51,7 +51,7 @@ export default function Closing() {
             </ul>
           </div>
           <p className="closing__legal small muted">
-            © {new Date().getFullYear()} PC Elétrica · <a className="link" href="/credits.html">Fotos via Wikimedia Commons</a>
+            © {new Date().getFullYear()} PC Elétrica · <a className="link" href="credits.html">Fotos via Wikimedia Commons</a>
           </p>
         </div>
       </div>

@@ -51,8 +51,8 @@ export default function Steps() {
         </div>
         <figure className="frame steps__photo">
           <img
-            src="/img/photo-f37948839.webp"
-            srcSet="/img/photo-f37948839-500.webp 500w, /img/photo-f37948839-960.webp 960w, /img/photo-f37948839.webp 1280w"
+            src="img/photo-f37948839.webp"
+            srcSet="img/photo-f37948839-500.webp 500w, img/photo-f37948839-960.webp 960w, img/photo-f37948839.webp 1280w"
             sizes="(max-width: 1023px) 100vw, 628px"
             width={1280}
             height={1103}

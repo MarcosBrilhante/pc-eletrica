@@ -60,8 +60,8 @@ export default function Services() {
           </div>
           <figure className="frame services__photo" data-photo>
             <img
-              src="/img/photo-f198466012.webp"
-              srcSet="/img/photo-f198466012-500.webp 500w, /img/photo-f198466012-960.webp 960w, /img/photo-f198466012.webp 1280w"
+              src="img/photo-f198466012.webp"
+              srcSet="img/photo-f198466012-500.webp 500w, img/photo-f198466012-960.webp 960w, img/photo-f198466012.webp 1280w"
               sizes="(max-width: 1023px) 100vw, 628px"
               width={1280}
               height={2133}

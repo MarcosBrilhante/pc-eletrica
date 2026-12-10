@@ -47,8 +47,8 @@ export default function Work() {
             <figure key={p.id} className={`frame ${p.cls}`}>
               <img
                 data-develop
-                src={`/img/photo-${p.id}${p.big ? "" : "-960"}.webp`}
-                srcSet={`/img/photo-${p.id}-500.webp 500w, /img/photo-${p.id}-960.webp 960w${p.big ? `, /img/photo-${p.id}.webp 1280w` : ""}`}
+                src={`img/photo-${p.id}${p.big ? "" : "-960"}.webp`}
+                srcSet={`img/photo-${p.id}-500.webp 500w, img/photo-${p.id}-960.webp 960w${p.big ? `, img/photo-${p.id}.webp 1280w` : ""}`}
                 sizes="(max-width: 639px) 100vw, 50vw"
                 width={p.w}
                 height={p.h}
